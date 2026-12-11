@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a real coupling $y$ and consider the open $M_1$ fermion chain on $N=3n$ sites for each integer $n\\ge 1$, with the first staggering pattern $(y,1,y)$ repeated along the chain. Let $\\Psi_n(y)$ be a nonzero zero-energy state in the sector with $n$ particles. At $y=0$ take the uniform kink superposition specified below. Write $\\rho_n^{(1)}(y)$ for the normalized probability that the first site is occupied.",
+      "id": "open-chain-configurations",
+      "lean_fragment": "  let Config (n : ℕ) := Finset (Fin (3 * n))\n  let admissible (n : ℕ) (s : Config n) : Prop :=\n    ∀ i ∈ s, ∀ j ∈ s, i.val + 1 ≠ j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orthonormal occupation basis consists of binary words $\\alpha=(\\alpha_1,\\ldots,\\alpha_N)$ satisfying $\\alpha_j\\alpha_{j+1}=0$ for $1\\le j<N$. The two virtual sites $0$ and $N+1$ are empty. On the full occupation space the annihilator $c_j$ is zero on a basis word with $\\alpha_j=0$. Otherwise it clears site $j$ and multiplies the resulting word by $(-1)^{\\sum_{k<j}\\alpha_k}$. Use the number operator $\\widehat n_j=c_j^\\dagger c_j$, the projectors $P_j=1-\\widehat n_j$ and $P_0=P_{N+1}=1$, and $d_j=P_{j-1}c_jP_{j+1}$ restricted to the admissible occupation space. Dagger denotes the Hilbert adjoint. Set\n$$\n\\lambda_{3p-2}=\\lambda_{3p}=y,\\qquad \\lambda_{3p-1}=1\n\\quad (1\\le p\\le n),\\qquad\nQ_y=\\sum_{j=1}^{N}\\lambda_j d_j,\\qquad\nH_y=Q_yQ_y^\\dagger+Q_y^\\dagger Q_y.\n$$",
+      "id": "supercharge-and-hamiltonian",
+      "lean_fragment": "  let supercharge (n : ℕ) (y : ℝ) : Matrix (Config n) (Config n) ℂ :=\n    fun s t =>\n      if admissible n t then\n        ∑ j : Fin (3 * n),\n          if j ∈ t ∧ s = t.erase j then\n            (if j.val % 3 = 1 then 1 else (y : ℂ)) *\n              (-1 : ℂ) ^ (t.filter fun i => i.val < j.val).card\n          else 0\n      else 0\n  let hamiltonian (n : ℕ) (y : ℝ) : Matrix (Config n) (Config n) ℂ :=\n    let q := supercharge n y\n    q * q.conjTranspose + q.conjTranspose * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $y\\ne0$, the paper cites existence and uniqueness up to a scalar of a nonzero state with $n$ particles and $H_y\\Psi_n(y)=0$. The convergence applies to every sequence of such nonzero state representatives. For $y=0$, the selected state is proportional to",
+      "id": "zero-energy-particle-sector",
+      "lean_fragment": "  let groundState (n : ℕ) (y : ℝ) (ψ : Config n → ℂ) : Prop :=\n    ψ ≠ 0 ∧\n      (∀ s, ψ s ≠ 0 → admissible n s ∧ s.card = n) ∧\n      Matrix.mulVec (hamiltonian n y) ψ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where powers of the three-bit words denote repetition. In either case use\n$$\n\\rho_n^{(1)}(y)=\n\\frac{\\langle\\Psi_n(y),\\widehat n_1\\Psi_n(y)\\rangle}\n     {\\langle\\Psi_n(y),\\Psi_n(y)\\rangle}.\n$$",
+      "id": "normalized-first-site-density",
+      "lean_fragment": "  let firstDensity (n : ℕ) (ψ : Config n → ℂ) : ℝ :=\n    (∑ s : Config n,\n      if ∃ i ∈ s, i.val = 0 then Complex.normSq (ψ s) else 0) /\n      (∑ s : Config n, Complex.normSq (ψ s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $y\\ne0$, the paper cites existence and uniqueness up to a scalar of a nonzero state with $n$ particles and $H_y\\Psi_n(y)=0$. The convergence applies to every sequence of such nonzero state representatives. For $y=0$, the selected state is proportional to\n$$\n\\sum_{m=0}^{n}\\bigl|(100)^m(001)^{n-m}\\bigr\\rangle,\n$$\nwhere powers of the three-bit words denote repetition. In either case use",
+      "id": "zero-coupling-selected-state",
+      "lean_fragment": "  let kink (n m : ℕ) : Config n :=\n    Finset.univ.filter fun i : Fin (3 * n) =>\n      i.val % 3 = (if i.val / 3 < m then 0 else 2)\n  let zeroState (n : ℕ) (s : Config n) : ℂ :=\n    ∑ m ∈ Finset.range (n + 1), if s = kink n m then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Multiplying an occupation word by $(-1)^{\\sum_{p=1}^n \\alpha_{3p-1}}$ conjugates $Q_y$ to $-Q_{-y}$ and preserves the number operators. This gives the $\\lvert y\\rvert$ form of the weak and strong branches for real couplings.",
+      "id": "real-coupling-sign-symmetry",
+      "lean_fragment": "  (∀ y : ℝ, y ≠ 0 →\n    (∀ n : ℕ, 0 < n → ∃ ψ : Config n → ℂ, groundState n y ψ) ∧\n      ∀ ψ : (n : ℕ) → Config (n + 1) → ℂ,\n        (∀ n : ℕ, groundState (n + 1) y (ψ n)) →\n          Filter.Tendsto (fun n => firstDensity (n + 1) (ψ n)) Filter.atTop\n            (nhds (limitDensity (abs y)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Beccaria and Hagendorf's conjecture that for each fixed $y$ the limit of $\\rho_n^{(1)}(y)$ as $n\\to\\infty$ exists and has the following value, with $r=|y|$:\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n1, & r=0,\\\\[4pt]\n\\dfrac{1+44r^2-8r^4-(1+8r^2)^{3/2}}{32r^2}, & 0<r\\le 1,\\\\[8pt]\n\\dfrac{1+12r^2-8r^4+8r(r^2-1)^{3/2}}{16r^2}, & r>1.\n\\end{cases}\n$$\nThe two nonzero-coupling formulas agree at $r=1$ and give $5/16$. The value at $r=0$ uses the state selected by continuity from nonzero coupling and equals the removable value of the weak-coupling formula.",
+      "id": "nonzero-coupling-limit",
+      "lean_fragment": "  let powerThreeHalves (x : ℝ) : ℝ := x * Real.sqrt x\n  let limitDensity (r : ℝ) : ℝ :=\n    if r ≤ 1 then\n      (1 + 44 * r ^ 2 - 8 * r ^ 4 - powerThreeHalves (1 + 8 * r ^ 2)) /\n        (32 * r ^ 2)\n    else\n      (1 + 12 * r ^ 2 - 8 * r ^ 4 + 8 * r * powerThreeHalves (r ^ 2 - 1)) /\n        (16 * r ^ 2)\n  (∀ y : ℝ, y ≠ 0 →\n    (∀ n : ℕ, 0 < n → ∃ ψ : Config n → ℂ, groundState n y ψ) ∧\n      ∀ ψ : (n : ℕ) → Config (n + 1) → ℂ,\n        (∀ n : ℕ, groundState (n + 1) y (ψ n)) →\n          Filter.Tendsto (fun n => firstDensity (n + 1) (ψ n)) Filter.atTop\n            (nhds (limitDensity (abs y)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two nonzero-coupling formulas agree at $r=1$ and give $5/16$. The value at $r=0$ uses the state selected by continuity from nonzero coupling and equals the removable value of the weak-coupling formula.",
+      "id": "zero-coupling-limit",
+      "lean_fragment": "  Filter.Tendsto (fun n : ℕ => firstDensity (n + 1) (zeroState (n + 1))) Filter.atTop\n    (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the type-one staggered open chain, its hard-core occupation space and supercharges, and the normalized first-site density. It asks for convergence at every fixed real coupling to the two explicit radical expressions, with the continuity-selected kink state at zero and the common critical value.",
+      "credit": "Matteo Beccaria and Christian Hagendorf proposed both thermodynamic boundary-density formulas in their 2012 paper. They cite Beccaria and de Angelis for the critical finite-size density, Huijse, Moran, Vala and Schoutens for the uniform kink state, and Huijse and Schoutens for the zero-energy ground state at nonzero coupling. The proposed full limits remain the subject of their conjecture.",
+      "motivation": "The two coupling regimes of the open supersymmetric fermion chain exhibit different perturbative behavior. Determining the exact limiting occupation probability of the first site would quantify the boundary behavior on both sides of the critical coupling.",
+      "statement": "Fix a real coupling $y$ and consider the open $M_1$ fermion chain on $N=3n$ sites for each integer $n\\ge 1$, with the first staggering pattern $(y,1,y)$ repeated along the chain. Let $\\Psi_n(y)$ be a nonzero zero-energy state in the sector with $n$ particles. At $y=0$ take the uniform kink superposition specified below. Write $\\rho_n^{(1)}(y)$ for the normalized probability that the first site is occupied.\n\nProve Beccaria and Hagendorf's conjecture that for each fixed $y$ the limit of $\\rho_n^{(1)}(y)$ as $n\\to\\infty$ exists and has the following value, with $r=|y|$:\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n1, & r=0,\\\\[4pt]\n\\dfrac{1+44r^2-8r^4-(1+8r^2)^{3/2}}{32r^2}, & 0<r\\le 1,\\\\[8pt]\n\\dfrac{1+12r^2-8r^4+8r(r^2-1)^{3/2}}{16r^2}, & r>1.\n\\end{cases}\n$$\nThe two nonzero-coupling formulas agree at $r=1$ and give $5/16$. The value at $r=0$ uses the state selected by continuity from nonzero coupling and equals the removable value of the weak-coupling formula.",
+      "title": "First-site density in the thermodynamic limit of the open fermion chain with type-one staggering"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出第一种交错开链的最近邻排斥占据空间、超荷与归一化首格点密度，要求对每个固定实耦合证明密度序列收敛至原文的两个根式分支，并在零耦合采用连续性选定的等权折点态，在临界点取两个分支共同的值。",
+      "credit": "Matteo Beccaria 与 Christian Hagendorf 于二零一二年提出首格点热力学极限的强、弱耦合公式。原文援引 Beccaria 与 de Angelis 的临界点有限链密度，Huijse、Moran、Vala 与 Schoutens 的等权折点态，以及 Huijse 与 Schoutens 的非零耦合零能基态结果。完整的两支极限仍是原文猜想的证明义务。",
+      "motivation": "开边界超对称费米链在弱耦合和强耦合区域呈现不同的微扰行为。确定首格点占据概率的精确热力学极限，可以刻画临界耦合两侧的边界密度。",
+      "statement": "固定实耦合参数 $y$。对每个整数 $n\\ge 1$，考虑含 $N=3n$ 个格点的开边界 $M_1$ 费米链，沿链重复第一种交错模式 $(y,1,y)$。令 $\\Psi_n(y)$ 为粒子数为 $n$ 的扇区中的非零零能态。若 $y=0$，取下文指定的等权折点态叠加。记 $\\rho_n^{(1)}(y)$ 为首格点的归一化占据概率。\n\n证明 Beccaria 与 Hagendorf 的猜想。对每个固定的 $y$，当 $n\\to\\infty$ 时，$\\rho_n^{(1)}(y)$ 的极限存在，且令 $r=|y|$ 后有\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n1, & r=0,\\\\[4pt]\n\\dfrac{1+44r^2-8r^4-(1+8r^2)^{3/2}}{32r^2}, & 0<r\\le 1,\\\\[8pt]\n\\dfrac{1+12r^2-8r^4+8r(r^2-1)^{3/2}}{16r^2}, & r>1.\n\\end{cases}\n$$\n两个非零耦合公式在 $r=1$ 处相等，值为 $5/16$。零耦合取从非零耦合连续延拓选定的态，其密度极限等于弱耦合公式在 $r=0$ 处的可去延拓值。",
+      "title": "第一种交错开边界费米链的首格点热力学极限密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053729-61C7-TypeOneStaggeredFermionChainFirstSiteDensityLimit",
+  "review_scope": {
+    "boundary_cases": "The open chain has empty exterior sites, and the smallest size is three. The critical magnitude one gives five sixteenths in both formulas. At zero the selected kink state gives density equal to the particle count divided by one plus that count, whose limit is one.",
+    "correspondence": {
+      "conclusion": "The normalized first-site occupation probabilities converge for every such sequence to the specified radical formula in the positive weak or strong absolute-coupling regime, and to one at zero. Both nonzero branches agree at critical magnitude one.",
+      "correspondence": "The zero-based finite index shifts the source one-based site numbers by one. The sequence index shifted by one spans all positive particle counts. The admissible-subspace matrix and the full matrix with zero forbidden rows and columns define the same operator on physical vectors. The real square-root expressions and limit filter encode the source formulas and ordinary real convergence.",
+      "definitions": "The finite subset basis, exclusion, fermion deletion signs, period-three supercharge, Hermitian Hamiltonian, zero-energy particle sector, normalized occupied-site weight, and uniform zero-coupling kink state implement the definitions on pages two to four, seven to nine.",
+      "hypotheses": "The coupling is any fixed real number. For nonzero coupling the sequence consists of nonzero zero-energy states with the specified particle count. At zero the source selects the uniform kink superposition by continuity. The explicit existence requirement captures the source background ground-state theorem.",
+      "reviewer": "site-review-HD4-FZU5EmSatu-aluL6zGdQIeYZ0MbSe3ojsBK98E8",
+      "scope": "This target is the two-branch first-site density conjecture for type-one staggering and length three times the particle count. The centre-site conjecture, the shortened-chain conjecture and the type-two endpoint relation are independent source statements.",
+      "source_statement": "Beccaria and Hagendorf, second arXiv version of their 2012 article, page ten in section three, subsection one, part three, explicitly conjecture both thermodynamic first-site density limits for the type-one staggered chain of length three times the particle count."
+    },
+    "dependencies": "The target imports Mathlib and defines its mathematical model internally. Source references fourteen, twenty-three and three supply the stated ground-state, kink and critical background. The known fixed Trureturing type-two finite endpoint result leaves both conjectural type-one limits unresolved.",
+    "domains": "Lengths are positive integer multiples of three, couplings are real, finite occupation amplitudes are complex and normalized densities are real. The nonzero formulas use positive absolute coupling, with nonnegative radicands in their respective branches.",
+    "nonvacuity": "The finite ground-state existence statements are conjuncts of the frozen proposition at nonzero coupling. For the zero-coupling state the distinct kink configurations ensure nonzero norm at every positive size. Normalized occupation is invariant under nonzero scalar changes of representatives.",
+    "preparer": "site-publication-9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
+    "reviewer": "site-review-HD4-FZU5EmSatu-aluL6zGdQIeYZ0MbSe3ojsBK98E8",
+    "source_sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29",
+    "target_digest": "00dc123faef972ebbb32a0ed0a1c175b10774b6fdfe23e51f7bbf9e09a9b4a21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Beccaria",
+      "Christian Hagendorf"
+    ],
+    "locator": "Page ten, subsection Three dot One dot Three, the two conjectural limits for occupation of the first site at strong and weak coupling.",
+    "path": "README.md",
+    "prior_credit": "Beccaria and Hagendorf conjectured the strong branch from the stabilized expansion coefficients and the weak branch by comparison with a chain shortened by one site. They credit Beccaria and de Angelis for the critical finite-size formula and Huijse, Moran, Vala and Schoutens for the zero-coupling kink state. The model section cites Huijse and Schoutens for the nonzero-coupling zero-energy state.",
+    "revision": "9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
+    "sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29"
+  },
+  "source_digest": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29",
+  "sources": {
+    "README.md": {
+      "sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Classical\n\ndef wishpool_target_prop : Prop :=\n  let Config (n : ℕ) := Finset (Fin (3 * n))\n  let admissible (n : ℕ) (s : Config n) : Prop :=\n    ∀ i ∈ s, ∀ j ∈ s, i.val + 1 ≠ j.val\n  let supercharge (n : ℕ) (y : ℝ) : Matrix (Config n) (Config n) ℂ :=\n    fun s t =>\n      if admissible n t then\n        ∑ j : Fin (3 * n),\n          if j ∈ t ∧ s = t.erase j then\n            (if j.val % 3 = 1 then 1 else (y : ℂ)) *\n              (-1 : ℂ) ^ (t.filter fun i => i.val < j.val).card\n          else 0\n      else 0\n  let hamiltonian (n : ℕ) (y : ℝ) : Matrix (Config n) (Config n) ℂ :=\n    let q := supercharge n y\n    q * q.conjTranspose + q.conjTranspose * q\n  let groundState (n : ℕ) (y : ℝ) (ψ : Config n → ℂ) : Prop :=\n    ψ ≠ 0 ∧\n      (∀ s, ψ s ≠ 0 → admissible n s ∧ s.card = n) ∧\n      Matrix.mulVec (hamiltonian n y) ψ = 0\n  let firstDensity (n : ℕ) (ψ : Config n → ℂ) : ℝ :=\n    (∑ s : Config n,\n      if ∃ i ∈ s, i.val = 0 then Complex.normSq (ψ s) else 0) /\n      (∑ s : Config n, Complex.normSq (ψ s))\n  let kink (n m : ℕ) : Config n :=\n    Finset.univ.filter fun i : Fin (3 * n) =>\n      i.val % 3 = (if i.val / 3 < m then 0 else 2)\n  let zeroState (n : ℕ) (s : Config n) : ℂ :=\n    ∑ m ∈ Finset.range (n + 1), if s = kink n m then 1 else 0\n  let powerThreeHalves (x : ℝ) : ℝ := x * Real.sqrt x\n  let limitDensity (r : ℝ) : ℝ :=\n    if r ≤ 1 then\n      (1 + 44 * r ^ 2 - 8 * r ^ 4 - powerThreeHalves (1 + 8 * r ^ 2)) /\n        (32 * r ^ 2)\n    else\n      (1 + 12 * r ^ 2 - 8 * r ^ 4 + 8 * r * powerThreeHalves (r ^ 2 - 1)) /\n        (16 * r ^ 2)\n  (∀ y : ℝ, y ≠ 0 →\n    (∀ n : ℕ, 0 < n → ∃ ψ : Config n → ℂ, groundState n y ψ) ∧\n      ∀ ψ : (n : ℕ) → Config (n + 1) → ℂ,\n        (∀ n : ℕ, groundState (n + 1) y (ψ n)) →\n          Filter.Tendsto (fun n => firstDensity (n + 1) (ψ n)) Filter.atTop\n            (nhds (limitDensity (abs y)))) ∧\n  Filter.Tendsto (fun n : ℕ => firstDensity (n + 1) (zeroState (n + 1))) Filter.atTop\n    (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "00dc123faef972ebbb32a0ed0a1c175b10774b6fdfe23e51f7bbf9e09a9b4a21"
+  },
+  "target_id": "proposition"
+}
