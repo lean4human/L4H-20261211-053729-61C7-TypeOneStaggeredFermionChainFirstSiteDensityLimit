@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053729-61C7-TypeOneStaggeredFermionChainFirstSiteDensityLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a real coupling $y$ and consider the open $M_1$ fermion chain on $N=3n$ sites for each integer $n\\ge 1$, with the first staggering pattern $(y,1,y)$ repeated along the chain. Let $\\Psi_n(y)$ be a nonzero zero-energy state in the sector with $n$ particles. At $y=0$ take the uniform kink superposition specified below. Write $\\rho_n^{(1)}(y)$ for the normalized probability that the first site is occupied.\n\nProve Beccaria and Hagendorf's conjecture that for each fixed $y$ the limit of $\\rho_n^{(1)}(y)$ as $n\\to\\infty$ exists and has the following value, with $r=|y|$:\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n1, & r=0,\\\\[4pt]\n\\dfrac{1+44r^2-8r^4-(1+8r^2)^{3/2}}{32r^2}, & 0<r\\le 1,\\\\[8pt]\n\\dfrac{1+12r^2-8r^4+8r(r^2-1)^{3/2}}{16r^2}, & r>1.\n\\end{cases}\n$$\nThe two nonzero-coupling formulas agree at $r=1$ and give $5/16$. The value at $r=0$ uses the state selected by continuity from nonzero coupling and equals the removable value of the weak-coupling formula.",
+          "title": "First-site density in the thermodynamic limit of the open fermion chain with type-one staggering",
+          "value": "The conjecture gives the exact boundary occupation probability on both sides of the critical coupling and asserts convergence for each fixed coupling as the open chain grows."
+        },
+        "zh": {
+          "statement": "固定实耦合参数 $y$。对每个整数 $n\\ge 1$，考虑含 $N=3n$ 个格点的开边界 $M_1$ 费米链，沿链重复第一种交错模式 $(y,1,y)$。令 $\\Psi_n(y)$ 为粒子数为 $n$ 的扇区中的非零零能态。若 $y=0$，取下文指定的等权折点态叠加。记 $\\rho_n^{(1)}(y)$ 为首格点的归一化占据概率。\n\n证明 Beccaria 与 Hagendorf 的猜想。对每个固定的 $y$，当 $n\\to\\infty$ 时，$\\rho_n^{(1)}(y)$ 的极限存在，且令 $r=|y|$ 后有\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n1, & r=0,\\\\[4pt]\n\\dfrac{1+44r^2-8r^4-(1+8r^2)^{3/2}}{32r^2}, & 0<r\\le 1,\\\\[8pt]\n\\dfrac{1+12r^2-8r^4+8r(r^2-1)^{3/2}}{16r^2}, & r>1.\n\\end{cases}\n$$\n两个非零耦合公式在 $r=1$ 处相等，值为 $5/16$。零耦合取从非零耦合连续延拓选定的态，其密度极限等于弱耦合公式在 $r=0$ 处的可去延拓值。",
+          "title": "第一种交错开边界费米链的首格点热力学极限密度",
+          "value": "该猜想给出临界耦合两侧的精确边界占据概率，并断言在每个固定耦合下，开链随长度增长而具有该密度极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Beccaria",
+          "Christian Hagendorf"
+        ],
+        "locator": "Page ten, subsection Three dot One dot Three, the two conjectural limits for occupation of the first site at strong and weak coupling.",
+        "path": "README.md",
+        "prior_credit": "Beccaria and Hagendorf conjectured the strong branch from the stabilized expansion coefficients and the weak branch by comparison with a chain shortened by one site. They credit Beccaria and de Angelis for the critical finite-size formula and Huijse, Moran, Vala and Schoutens for the zero-coupling kink state. The model section cites Huijse and Schoutens for the nonzero-coupling zero-energy state.",
+        "revision": "9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
+        "sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29"
+      },
+      "state": "preparing",
+      "target_digest": "00dc123faef972ebbb32a0ed0a1c175b10774b6fdfe23e51f7bbf9e09a9b4a21"
+    }
+  }
 }
