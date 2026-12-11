@@ -24,6 +24,30 @@
           "value": "该猜想给出临界耦合两侧的精确边界占据概率，并断言在每个固定耦合下，开链随长度增长而具有该密度极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The open chain has empty exterior sites, and the smallest size is three. The critical magnitude one gives five sixteenths in both formulas. At zero the selected kink state gives density equal to the particle count divided by one plus that count, whose limit is one.",
+        "correspondence": {
+          "conclusion": "The normalized first-site occupation probabilities converge for every such sequence to the specified radical formula in the positive weak or strong absolute-coupling regime, and to one at zero. Both nonzero branches agree at critical magnitude one.",
+          "correspondence": "The zero-based finite index shifts the source one-based site numbers by one. The sequence index shifted by one spans all positive particle counts. The admissible-subspace matrix and the full matrix with zero forbidden rows and columns define the same operator on physical vectors. The real square-root expressions and limit filter encode the source formulas and ordinary real convergence.",
+          "definitions": "The finite subset basis, exclusion, fermion deletion signs, period-three supercharge, Hermitian Hamiltonian, zero-energy particle sector, normalized occupied-site weight, and uniform zero-coupling kink state implement the definitions on pages two to four, seven to nine.",
+          "hypotheses": "The coupling is any fixed real number. For nonzero coupling the sequence consists of nonzero zero-energy states with the specified particle count. At zero the source selects the uniform kink superposition by continuity. The explicit existence requirement captures the source background ground-state theorem.",
+          "reviewer": "site-review-HD4-FZU5EmSatu-aluL6zGdQIeYZ0MbSe3ojsBK98E8",
+          "scope": "This target is the two-branch first-site density conjecture for type-one staggering and length three times the particle count. The centre-site conjecture, the shortened-chain conjecture and the type-two endpoint relation are independent source statements.",
+          "source_statement": "Beccaria and Hagendorf, second arXiv version of their 2012 article, page ten in section three, subsection one, part three, explicitly conjecture both thermodynamic first-site density limits for the type-one staggered chain of length three times the particle count."
+        },
+        "dependencies": "The target imports Mathlib and defines its mathematical model internally. Source references fourteen, twenty-three and three supply the stated ground-state, kink and critical background. The known fixed Trureturing type-two finite endpoint result leaves both conjectural type-one limits unresolved.",
+        "domains": "Lengths are positive integer multiples of three, couplings are real, finite occupation amplitudes are complex and normalized densities are real. The nonzero formulas use positive absolute coupling, with nonnegative radicands in their respective branches.",
+        "evidence": {
+          "audit_sha256": "e3de31620d9841627020d7bd95f6fa0c55f7d677ae64060cceb1bec9374c908f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00206ffd3a9435a315705058d4d4ffdc3e772f5832fbf337681490f8a787236e"
+        },
+        "nonvacuity": "The finite ground-state existence statements are conjuncts of the frozen proposition at nonzero coupling. For the zero-coupling state the distinct kink configurations ensure nonzero norm at every positive size. Normalized occupation is invariant under nonzero scalar changes of representatives.",
+        "preparer": "site-publication-9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
+        "reviewer": "site-review-HD4-FZU5EmSatu-aluL6zGdQIeYZ0MbSe3ojsBK98E8",
+        "source_sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29",
+        "target_digest": "00dc123faef972ebbb32a0ed0a1c175b10774b6fdfe23e51f7bbf9e09a9b4a21"
+      },
       "source": {
         "authors": [
           "Matteo Beccaria",
@@ -35,7 +59,7 @@
         "revision": "9cae9f4dcac4f61aecb71d51ecc0f6d25748d93b",
         "sha256": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00dc123faef972ebbb32a0ed0a1c175b10774b6fdfe23e51f7bbf9e09a9b4a21"
     }
   }
