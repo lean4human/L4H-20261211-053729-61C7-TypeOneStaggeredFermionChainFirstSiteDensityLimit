@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed chain has three sites. The comparison of natural site indices has no modular wraparound at the ends.",
+      "clause": "open-chain-configurations",
+      "conclusion": "The resulting admissible occupation basis agrees with the open-chain Hilbert space used in the density problem.",
+      "definitions": "A finite subset of the zero-based site interval represents occupied positions in a binary word. The ordered adjacent pair exclusion is exactly the hard-core condition on that word.",
+      "dependencies": "The finite subset representation uses Mathlib finite types and elementary arithmetic. No continuum or periodic boundary is assumed.",
+      "hypotheses": "The admissibility predicate excludes consecutive physical sites. The two exterior empty sites in the source impose no further condition on a subset.",
+      "nonvacuity": "There are admissible configurations with n particles for each positive n, including the configuration occupying the first site of each three-site block.",
+      "quantifiers": "For every positive integer n the chain has exactly three times n sites and the coupling is fixed in the reals before the limit.",
+      "scope_and_credit": "Section two, subsection one on pages two and three defines the hard-core open chain. Section three, subsection one specializes it to type-one staggering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At physical endpoints the empty exterior sites impose no projector restriction. The forbidden configurations are zero matrix rows and columns and decouple from the admissible subspace.",
+      "clause": "supercharge-and-hamiltonian",
+      "conclusion": "The matrix implements the dressed annihilation sum and its conjugate transpose is the adjoint. Their two ordered products sum to the Hamiltonian of the paper.",
+      "definitions": "An occupied site is erased with the sign from the count of occupied sites strictly before it. The middle residue class has coefficient one, and the other two have the real coupling.",
+      "dependencies": "The usual fermionic occupation signs and the orthonormal occupation basis identify the Hilbert adjoint with complex conjugate transpose. This uses only the Mathlib matrix operations.",
+      "hypotheses": "The domain column must be admissible. Clearing an occupied site preserves admissibility, and its neighbors are empty so the two projector factors act by one.",
+      "nonvacuity": "Every admissible occupation basis vector is represented. For example the single occupied site in a three-site chain yields the corresponding deletion matrix coefficient.",
+      "quantifiers": "For each length and real coupling the matrix is given on every pair of configurations and sums over every physical site.",
+      "scope_and_credit": "Pages two and three give the supercharges and Hamiltonian, and equation one gives the repeated type-one coupling pattern. The target uses exactly that pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the ground space is degenerate, so the selected kink state has its own definition and the conditional convergence part uses nonzero coupling.",
+      "clause": "zero-energy-particle-sector",
+      "conclusion": "The predicate selects the nonzero zero-energy representatives of the source ground-state ray at nonzero coupling.",
+      "definitions": "A state is a function on configurations, and its nonzero coordinates must be supported on the admissible configurations having cardinality n.",
+      "dependencies": "This condition uses the preceding explicit Hamiltonian and finite support predicate. The source cohomology result is background and is not imported as a Lean axiom.",
+      "hypotheses": "The vector must be nonzero and its Hamiltonian matrix-vector product must vanish. These encode the stated zero-energy n-particle sector.",
+      "nonvacuity": "Section two states existence and uniqueness up to scalar for nonzero couplings. The target also expressly demands existence at each positive size in its final conjunction.",
+      "quantifiers": "The condition applies to each state representative of the fixed coupling and each positive chain size. The state coordinates are complex.",
+      "scope_and_credit": "Pages three and four state the ground-state result and occupation expansion, crediting Huijse and Schoutens in reference fourteen. The conjecture concerns the associated density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The physical site numbered one is index zero in the Lean finite interval. At every positive chain size it is available, including the three-site chain.",
+      "clause": "normalized-first-site-density",
+      "conclusion": "Dividing the occupied-site weight by total squared norm reproduces the density expectation defined in section three, subsection one, part three.",
+      "definitions": "The number operator is diagonal in the occupation basis with eigenvalue one precisely for occupancy of the first site. The numerator therefore sums squared complex norms over those configurations.",
+      "dependencies": "Only the occupation basis, diagonal number operator and complex squared norm are needed. The target does not assume any density formula for finite sizes.",
+      "hypotheses": "A nonzero state makes the finite sum of squared norms positive. Support in the hard-core subspace ensures the ambient finite subset sum equals the physical sum.",
+      "nonvacuity": "For any nonzero vector the squared-norm sum is strictly positive, so the density is meaningful and unchanged by nonzero scalar multiplication of that vector.",
+      "quantifiers": "For each finite chain size and each chosen nonzero state the normalized probability is real and is evaluated at the fixed first physical site.",
+      "scope_and_credit": "Page nine defines this probability for general site j. This problem specializes to site one, in contrast to the independent centre-density conjecture on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero gives only last positions and the index n gives only first positions. At zero coupling the first-site occupation probability is n divided by n plus one.",
+      "clause": "zero-coupling-selected-state",
+      "conclusion": "The indicator sum assigns coefficient one on every kink and zero elsewhere, giving the source uniform superposition up to its irrelevant normalization.",
+      "definitions": "The first m blocks occupy their first position and all remaining blocks occupy their last position. The zero-based quotient and residue select exactly those positions.",
+      "dependencies": "The construction uses a finite sum over the source kink description. Its selection is credited to the continuity argument on pages seven and eight and reference twenty-three.",
+      "hypotheses": "The selected state is the continuity-selected equal-weight superposition. The kink configurations are distinct, admissible and have exactly one particle per block.",
+      "nonvacuity": "The all-last-position configuration has coefficient one, so the selected state is nonzero even at the shortest length. Each of the other n kinks occupies site one.",
+      "quantifiers": "For every positive n the summation index ranges from zero through n inclusive, with all n plus one configurations assigned equal coefficient.",
+      "scope_and_credit": "The zero-coupling ground space itself is degenerate. The source chooses this specific ray by continuity, and the target preserves that choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the critical magnitudes the two given expressions agree. Zero coupling has its own selected-state clause and is omitted from the rational expressions.",
+      "clause": "real-coupling-sign-symmetry",
+      "conclusion": "The two negative factors cancel in each Hamiltonian product. This intertwines the Hamiltonians at opposite coupling and preserves occupation probabilities, so the limit can depend on the absolute value of y.",
+      "definitions": "Changing the sign of each basis vector with an odd occupation count in the middle sites gives a diagonal unitary. A middle-site deletion changes that sign, whereas the other deletions preserve it.",
+      "dependencies": "This equivalence follows directly from the frozen matrix coefficients. Page eight literally prints a minus sign in the Hamiltonian conjugation, but the supercharge definition gives a positive Hamiltonian conjugation because both factors change sign.",
+      "hypotheses": "With the coefficients in equation one, conjugation flips the middle term and leaves the other terms unchanged. Thus the transformed supercharge is the negative of the supercharge at opposite coupling.",
+      "nonvacuity": "The diagonal signs have unit modulus and define an invertible map between the two nonzero ground-state rays. They preserve both their squared norms and particle sectors.",
+      "quantifiers": "The outer universal quantifier ranges over fixed real couplings of either sign, excluding zero in this part. Every positive chain length participates in the sequence.",
+      "scope_and_credit": "Section three, subsection one, part two on page eight gives the occupation sign transformation. The absolute-value convention consistently extends the positive-coupling expressions in part three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At absolute coupling one the first branch is used and both formulas evaluate to five sixteenths, as the paper states at the critical point. Arbitrarily large fixed couplings are included.",
+      "clause": "nonzero-coupling-limit",
+      "conclusion": "The weak numerator has coefficients one, forty-four, and negative eight with the subtracted three-halves power. The strong numerator has one, twelve, negative eight and the positive eight times coupling radical term. The respective denominators are thirty-two and sixteen times the squared coupling. Tendsto states convergence to the specified values.",
+      "definitions": "The absolute coupling is fed to the two rational radical expressions. The three-halves power is implemented as the argument times its nonnegative real square root.",
+      "dependencies": "The expression is formed from real arithmetic and square roots, and convergence uses the usual real neighborhood filter. The conjectural limits themselves remain proof obligations.",
+      "hypotheses": "For the weak branch the absolute coupling is positive and at most one. For the strong branch it exceeds one. Hence the denominators are positive and the roots have the intended real arguments.",
+      "nonvacuity": "The explicit finite-size existence conjunct precludes vacuous convergence through a nonexistent state family. Uniqueness up to scalar in the source makes all representative densities equal.",
+      "quantifiers": "For every fixed nonzero real coupling, the statement includes existence of a state at each positive size and convergence for every sequence of such representatives. The shifted index enumerates all positive sizes.",
+      "scope_and_credit": "The two unnumbered conjectures on page ten of Beccaria and Hagendorf in section three, subsection one, part three give both branches. Strong coupling is motivated by stable expansion coefficients and weak coupling by the comparison with the shortened chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio is already well-defined for n equal to one and the shift to n plus one in the sequence avoids the empty chain. There is no division by the zero coupling.",
+      "clause": "zero-coupling-limit",
+      "conclusion": "The ratio of n to n plus one tends to one. This is also the removable value of the weak-coupling expression at zero, consistent with the frozen formula.",
+      "definitions": "The finite density uses the explicit equal-weight kink state, with n plus one distinct configurations and n of them occupying the first physical site.",
+      "dependencies": "The finite kink-state identity is established in section three, subsection one, part one, and the small-coupling density expansion on page ten gives the same finite leading term.",
+      "hypotheses": "The state is nonzero and has the uniform coefficients specified by the source continuity convention. The density denominator is consequently positive.",
+      "nonvacuity": "The count of distinct kink configurations gives positive squared norm for each size. A choice of an arbitrary degenerate ground state is not required.",
+      "quantifiers": "The final conjunct takes the limit along all positive integer particle counts with the coupling fixed to zero.",
+      "scope_and_credit": "Huijse, Moran, Vala and Schoutens are credited for the kink state. Beccaria and Hagendorf recover it by continuity and conjecture the nonzero-coupling limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00206ffd3a9435a315705058d4d4ffdc3e772f5832fbf337681490f8a787236e",
+  "repository": "lean4human/L4H-20261211-053729-61C7-TypeOneStaggeredFermionChainFirstSiteDensityLimit",
+  "reviewer_operation": "site-review-HD4-FZU5EmSatu-aluL6zGdQIeYZ0MbSe3ojsBK98E8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full source on page ten contains an explicit strong-coupling conjecture immediately after the stabilized series and an explicit weak-coupling conjecture after the comparison with a shortened chain. Both are present in the frozen limit function with the correct coefficients and regimes. Pages two through four define the open hard-core type-one chain and state the existence of the nonzero-coupling ground state in the required particle sector, pages seven and eight select the zero-coupling kink state and give the sign symmetry, page nine defines normalized local density, and page ten gives the critical limit. Independent inspection of all these parts checks the quantifiers, signs, particle count, normalizations, positive-length indexing, nonzero-state existence, all representative sequences, and both boundary values. The finite type-two endpoint theorem is a separately posed conjecture on page thirteen and supplies no complete proof of either type-one limit. No operative clause is omitted.",
+  "source_digest": "773f6f939c00c54dc4cf3b328822bfef110e84e1909816761ec610985d9b7e29",
+  "target_id": "proposition"
+}
